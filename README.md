@@ -13,7 +13,7 @@ Can Xie<sup>1,2</sup>, Siyao Song<sup>1,2</sup>, Shuo Ren<sup>1</sup>, Jiajun Zh
 ![Task](https://img.shields.io/badge/Task-Spoken_Dialogue_Modeling-red)
 ![Method](https://img.shields.io/badge/Method-Speech_Token_Compression-blue)
 
-[📖 Paper](https://arxiv.org/abs/2610.21143) · [💻 Code](https://github.com/yingzhuodeng/CoSTA) · **🤗 Model weights & data: Coming soon**
+[📖 Paper](https://arxiv.org/abs/2610.21143) · [💻 Code](https://github.com/yingzhuodeng/CoSTA) · [🤗 Models](#-release-status) · **Adaptation data: Coming soon**
 
 </div>
 
@@ -63,12 +63,13 @@ These are the language-wise averages in Table 1 of the [paper](https://arxiv.org
 | --- | --- |
 | Vocabulary training, model adaptation, and inference code | Included |
 | vLLM inference and benchmarking code | Coming soon |
-| CoSTA-ZH / CoSTA-EN / CoSTA-MIX model weights | Coming soon |
-| Trained BPE vocabularies and matching mapping files | Coming soon |
+| CoSTA-ZH / CoSTA-EN / CoSTA-MIX model weights | Available: [CoSTA-ZH](https://huggingface.co/D-YZ/CoSTA-ZH) / [CoSTA-EN](https://huggingface.co/D-YZ/CoSTA-EN) / [CoSTA-MIX](https://huggingface.co/D-YZ/CoSTA-MIX) |
+| Trained BPE vocabularies and matching mapping files | Available (included with each model) |
 | Prepared pronunciation and dialogue adaptation data | Coming soon |
-| Prepared evaluation manifests and data preparation pipeline | Coming soon |
 
-The commands below describe the full workflow once the required inputs are available. This checkout contains source code, the paper, and upstream demonstration assets; model checkpoints and training datasets must be supplied separately. The base model, **[stepfun-ai/Step-Audio-2-mini](https://huggingface.co/stepfun-ai/Step-Audio-2-mini)**, is already public.
+Each model repository includes `speech_bpe_tokenizer.json`, `speech_bpe_vocab_int.jsonl`, and `audio_bpeid_to_llmid.json`. Use the checkpoint and BPE files from the same model repository.
+
+The commands below describe the full workflow once the required inputs are available. This checkout contains source code, the paper, and upstream demonstration assets; download the model checkpoints and BPE files from Hugging Face and prepare the required data separately. The base model, **[stepfun-ai/Step-Audio-2-mini](https://huggingface.co/stepfun-ai/Step-Audio-2-mini)**, is already public.
 
 ```text
 CoSTA/
@@ -122,7 +123,7 @@ Download the complete checkpoint, including its tokenizer and `token2wav/` speec
 
 ## 💡 Data Preparation
 
-**Prepared data and the complete preparation pipeline will come soon.** The training scripts consume preprocessed JSONL; they do not perform voice conversion, synthesize dialogue responses, or compress targets automatically.
+**Prepared pronunciation and dialogue adaptation data will come soon.** Prepare evaluation manifests and audio inputs locally using the formats below. The training scripts consume preprocessed JSONL; they do not perform voice conversion, synthesize dialogue responses, or compress targets automatically.
 
 The paper uses **Emilia** speech converted to a consistent voice with **Seed-VC** for pronunciation adaptation, approximately **50K** dialogue examples per language following **OpenS2S**, and **CosyVoice 2** for assistant-speech synthesis. It evaluates on **URO-Bench**. Keep the original speech tokenizer fixed to **S3Tokenizer V2, 25 Hz, 6,656 speech units** for the implementation here.
 
